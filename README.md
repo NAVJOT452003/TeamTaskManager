@@ -1,60 +1,49 @@
-# Team Task Manager (MERN/Node Stack)
+# Team Task Manager
 
-A full-stack web application designed for teams to create projects, assign tasks, and track progress, complete with role-based access control (Admin/Member). 
+This is a full-stack web application I built for team task management. It allows users to create projects, assign tasks to different team members, and keep track of everything in one place. It has two types of users: Admins and Members.
 
-## 🚀 Key Features
+## Features
 
-*   **Authentication & Authorization:** Secure JWT-based Signup and Login with role-based access.
-*   **Role-Based Access Control (RBAC):**
-    *   **Admin:** Can create projects, create tasks, and assign tasks to users.
-    *   **Member:** Can view assigned tasks and update task statuses.
-*   **Project Management:** Admins can create and oversee multiple projects.
-*   **Task Tracking:** Create tasks with due dates, assign them to members, and track status (`Pending`, `In Progress`, `Completed`).
-*   **Dynamic Dashboard:** View task statistics, including total, completed, in-progress, and overdue tasks.
-*   **Premium UI/UX:** A modern, fully responsive Single Page Application (SPA) utilizing vanilla CSS with glassmorphism and a sleek dark mode.
+- User Authentication (Signup & Login) using JWT.
+- Role-Based Access:
+  - Admins can create projects, create tasks, and assign them to people.
+  - Members can see what tasks they have been assigned and update the status of those tasks.
+- Project & Task Management: Create projects and link tasks to them with due dates and statuses (Pending, In Progress, Completed).
+- Dashboard: A simple dashboard to see total tasks, how many are completed, and what is overdue.
 
-## 🛠️ Technology Stack
+## Tech Stack
 
-*   **Backend:** Node.js, Express.js
-*   **Database:** MongoDB, Mongoose
-*   **Frontend:** HTML5, Vanilla JavaScript (SPA), Vanilla CSS3 (Custom Design System)
-*   **Deployment:** Ready for Railway
+I built this using:
+- Node.js & Express.js for the backend API
+- MongoDB (with Mongoose) for the database
+- Pure HTML, CSS, and Vanilla JavaScript for the frontend
 
-## ⚙️ Local Setup Instructions
+## How to run it locally
 
-1.  **Clone the repository**
-2.  **Install Dependencies:**
-    ```bash
-    npm install
-    ```
-3.  **Environment Setup:**
-    Create a `.env` file in the root directory (or modify the existing one) and add:
-    ```env
-    PORT=5000
-    MONGO_URI=mongodb://127.0.0.1:27017/teamtask
-    JWT_SECRET=yoursecretkey123
-    ```
-    *(Note: Ensure you have MongoDB running locally on port 27017)*
-4.  **Run the Application:**
-    ```bash
-    npm start
-    ```
-5.  **Access the App:**
-    Open `http://localhost:5000` in your web browser.
+1. Open a terminal and install the packages:
+   ```
+   npm install
+   ```
 
-## 🌍 Deployment on Railway
+2. Create a `.env` file in the main folder and put your database link and a secret key in it:
+   ```
+   PORT=5000
+   MONGO_URI=mongodb://127.0.0.1:27017/teamtask
+   JWT_SECRET=mysecretkey123
+   ```
+   (Make sure MongoDB is installed and running on your computer if you are testing locally).
 
-This app is fully configured for deployment on Railway:
-1.  Connect your GitHub repository to Railway.
-2.  Railway will automatically detect the `package.json` and install dependencies.
-3.  Add a **MongoDB database plugin** in your Railway project.
-4.  Add environment variables in Railway:
-    *   `MONGO_URI` = `<Your Railway MongoDB URL>`
-    *   `JWT_SECRET` = `<Your secure secret>`
-5.  Deploy!
+3. Start the server:
+   ```
+   npm start
+   ```
 
-## 📸 Usage Guide
-1.  Register as an **Admin** to setup the workspace.
-2.  Create a **Project** from the Projects tab.
-3.  Create **Tasks** and assign them to your members.
-4.  Register as a **Member** to view and update the status of your assigned tasks.
+4. Go to `http://localhost:5000` in your browser.
+
+## Railway Deployment
+
+If you want to host this on Railway:
+1. Upload this code to a GitHub repo.
+2. Go to Railway and deploy from GitHub.
+3. Add the MongoDB service in your Railway project.
+4. Add the `JWT_SECRET` in your Railway environment variables. Railway handles the MongoDB URL automatically.
