@@ -8,22 +8,23 @@ const { protect, authorize } = require('../middleware/auth');
 // @desc    Get all projects
 router.get('/', protect, async (req, res) => {
     try {
-        const projects = await Project.find({});
+        const projects = await Project.find().sort({ createdAt: -1 });
         
-        // Include task count
-        const projectData = [];
-        for (let p of projects) {
-            const taskCount = await Task.countDocuments({ project_id: p._id });
-            projectData.push({
-                id: p._id,
-                name: p.name,
-                description: p.description,
+        // Count tasks for each project
+        const projectsWithCounts = await Promise.all(projects.map(async (project) => {
+            const taskCount = await Task.countDocuments({ project_id: project._id });
+            return {
+                id: project._id,
+                name: project.name,
+                description: project.description,
                 task_count: taskCount
-            });
-        }
-        res.status(200).json(projectData);
+            };
+        }));
+        
+        res.json(projectsWithCounts);
     } catch (err) {
-        res.status(500).json({ message: err.message });
+        console.error(err);
+        res.status(500).json({ message: 'Server error' });
     }
 });
 
@@ -46,6 +47,18 @@ router.post('/', protect, authorize('admin'), async (req, res) => {
             message: 'Project created successfully',
             project: { id: project._id, name: project.name, description: project.description }
         });
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+});
+
+// @route   DELETE /api/projects/:id
+// @desc    Delete a project
+router.delete('/:id', protect, authorize('admin'), async (req, res) => {
+    try {
+        await Project.findByIdAndDelete(req.params.id);
+        await Task.deleteMany({ project_id: req.params.id });
+        res.json({ message: 'Project removed' });
     } catch (err) {
         res.status(500).json({ message: err.message });
     }

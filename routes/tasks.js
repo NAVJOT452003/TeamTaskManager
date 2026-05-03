@@ -79,4 +79,15 @@ router.put('/:id', protect, async (req, res) => {
     }
 });
 
+// @route   DELETE /api/tasks/:id
+// @desc    Delete a task
+router.delete('/:id', protect, authorize('admin'), async (req, res) => {
+    try {
+        await Task.findByIdAndDelete(req.params.id);
+        res.json({ message: 'Task removed' });
+    } catch (err) {
+        res.status(500).json({ message: err.message });
+    }
+});
+
 module.exports = router;

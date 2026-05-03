@@ -239,8 +239,15 @@ class App {
             projects.forEach(p => {
                 const card = document.createElement('div');
                 card.className = 'project-card glass-panel';
+                let deleteBtn = '';
+                if (this.user.role === 'admin') {
+                    deleteBtn = `<button class="btn btn-icon btn-danger" onclick="app.handleDeleteProject('${p.id}')" title="Delete Project"><i class="fa-solid fa-trash"></i></button>`;
+                }
                 card.innerHTML = `
-                    <h3>${p.name}</h3>
+                    <div class="flex-between">
+                        <h3>${p.name}</h3>
+                        ${deleteBtn}
+                    </div>
                     <p>${p.description || 'No description provided.'}</p>
                     <div class="project-meta">
                         <span><i class="fa-solid fa-list-check"></i> ${p.task_count} Tasks</span>
@@ -249,6 +256,15 @@ class App {
                 `;
                 grid.appendChild(card);
             });
+        }
+    }
+
+    async handleDeleteProject(id) {
+        if (!confirm('Are you sure you want to delete this project and all its tasks?')) return;
+        const data = await this.apiCall(`/projects/${id}`, 'DELETE');
+        if (data) {
+            this.showToast('Project deleted', 'success');
+            this.loadProjects();
         }
     }
 
@@ -297,6 +313,10 @@ class App {
             
             let actions = `<button class="btn btn-icon btn-secondary" onclick="app.openStatusModal('${t.id}', '${t.status}')" title="Update Status"><i class="fa-solid fa-pen"></i></button>`;
             
+            if (this.user.role === 'admin') {
+                actions += ` <button class="btn btn-icon btn-danger" onclick="app.handleDeleteTask('${t.id}')" title="Delete Task"><i class="fa-solid fa-trash"></i></button>`;
+            }
+
             tr.innerHTML = `
                 <td><strong>${t.title}</strong><br><small class="text-muted">${t.description || ''}</small></td>
                 <td>${t.project_name || 'N/A'}</td>
@@ -307,6 +327,15 @@ class App {
             `;
             tbody.appendChild(tr);
         });
+    }
+
+    async handleDeleteTask(id) {
+        if (!confirm('Are you sure you want to delete this task?')) return;
+        const data = await this.apiCall(`/tasks/${id}`, 'DELETE');
+        if (data) {
+            this.showToast('Task deleted', 'success');
+            this.loadTasks();
+        }
     }
 
     async populateTaskModalOptions() {
