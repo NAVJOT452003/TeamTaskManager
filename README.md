@@ -40,10 +40,4 @@ I built this using:
 
 4. Go to `http://localhost:5000` in your browser.
 
-## Railway Deployment
 
-If you want to host this on Railway:
-1. Upload this code to a GitHub repo.
-2. Go to Railway and deploy from GitHub.
-3. Add the MongoDB service in your Railway project.
-4. Add the `JWT_SECRET` in your Railway environment variables. Railway handles the MongoDB URL automatically.
